@@ -1,0 +1,17 @@
+plugins { id 'fabric-loom' version '1.7-SNAPSHOT' }
+version = project.mod_version
+group = 'dev.studioactors'
+base { archivesName = 'studio-actors' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()   // same names Flashback uses
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Put the Flashback 1.21.1 jar (0.39.9 or newer) in libs/ and name it flashback.jar.
+    // It also contains the relocated imgui classes (imgui.moulberry90).
+    modCompileOnly files('libs/flashback.jar')
+}
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand 'version': project.version } }
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
