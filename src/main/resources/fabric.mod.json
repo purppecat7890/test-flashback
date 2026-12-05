@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "studio_actors",
+  "version": "${version}",
+  "name": "Studio Actors",
+  "description": "Free, original addon for Flashback: add keyframed actors to a replay after the shot was recorded.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.studioactors.StudioActors"] },
+  "mixins": ["studio_actors.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "flashback": ">=0.39.9"
+  }
+}

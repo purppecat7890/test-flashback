@@ -1,0 +1,26 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10" }
+      # Flashback's license forbids redistribution, so the jar is not stored in the repo.
+      # CI downloads the public 1.21.1 build from Modrinth only to compile against it.
+      - name: Download Flashback for 1.21.1
+        run: |
+          mkdir -p libs
+          URL=$(curl -s -A "studio-actors-ci" -G "https://api.modrinth.com/v2/project/flashback/version" \
+            --data-urlencode 'game_versions=["1.21.1"]' --data-urlencode 'loaders=["fabric"]' \
+            | jq -r '.[0].files | (map(select(.primary))[0] // .[0]).url')
+          echo "Downloading $URL"
+          curl -sL -A "studio-actors-ci" "$URL" -o libs/flashback.jar
+          ls -l libs/flashback.jar
+      - name: Build
+        run: gradle build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with: { name: studio-actors, path: build/libs/*.jar }
