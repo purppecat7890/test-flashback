@@ -1,4 +1,4 @@
-plugins { id 'fabric-loom' version '1.7-SNAPSHOT' }
+plugins { id 'fabric-loom' version '1.17-SNAPSHOT' }
 version = project.mod_version
 group = 'dev.studioactors'
 base { archivesName = 'studio-actors' }
